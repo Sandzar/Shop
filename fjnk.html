@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Слайдер отзывов</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ======================================= */
+        /* СТИЛИ СЛАЙДЕРА ОТЗЫВОВ */
+        /* ======================================= */
+        
+        .rev-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            background-color: #f7f7f7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Контейнер для прокрутки */
+        .rev-scroll {
+            overflow-x: scroll;
+            overflow-y: hidden;
+            display: flex;
+            flex-wrap: nowrap;
+            scroll-behavior: smooth;
+            width: 90vw;
+            max-width: 1000px;
+            cursor: grab;
+            margin-top: 1rem;
+        }
+
+        .rev-scroll.active {
+            cursor: grabbing;
+        }
+
+        /* Элементы слайдера (отзывы) */
+        .rev-card {
+            flex: 0 0 20rem;
+            width: 20rem;
+            margin-right: 1.5rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Скрытие полосы прокрутки */
+        .rev-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .rev-scroll {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        /* Тексты */
+        .rev-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .rev-stars {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .rev-text {
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+        .rev-author {
+            font-size: 0.8rem;
+            color: #999;
+            font-style: italic;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rev-section">
+        <h1>Отзывы</h1>
+        
+        <!-- Кнопки навигации -->
+        <div class="flex space-x-4 mb-4">
+            <button onclick="scrollReviews('prev')" 
+                    class="p-2 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition duration-300">
+                &larr; Назад
+            </button>
+            <button onclick="scrollReviews('next')" 
+                    class="p-2 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition duration-300">
+                Вперед &rarr;
+            </button>
+        </div>
+
+        <!-- Контейнер отзывов -->
+        <div class="rev-scroll" id="revGallery" data-step="344">
+            
+            <div class="rev-card">
+                <p class="rev-stars">⭐⭐⭐⭐⭐</p>
+                <p class="rev-text">Отличный магазин, нашли все для ремонта, хороший сервис. Рекомендую к посещению, хорошее расположение!</p>
+                <p class="rev-text">— Хан Али</p>
+                <p class="rev-author">2GIS</p>
+            </div>
+            
+            <div class="rev-card">
+                <p class="rev-stars">⭐⭐⭐⭐⭐</p>
+                <p class="rev-text">Отличный магазин, ребята найдут подход к каждому клиенту. Цены адекватные, успехов и процветания магазину!</p>
+                <p class="rev-text">— Дамир Муканмедияров</p>
+                <p class="rev-author">2GIS</p>
+            </div>
+            
+            <div class="rev-card">
+                <p class="rev-stars">⭐⭐⭐⭐⭐</p>
+                <p class="rev-text">Магазин супер, цены радуют, персонал отзывчивый, очень понравилось, вообще супер! 🔥🔥🔥</p>
+                <p class="rev-text">— Аруна Кенжебай</p>
+                <p class="rev-author">2GIS</p>
+            </div>
+
+            <div class="rev-card">
+                <p class="rev-stars">⭐⭐⭐⭐⭐</p>
+                <p class="rev-text">Быстрая доставка и вежливый курьер. Всё соответствует описанию на сайте. Спасибо за отличный сервис!</p>
+                <p class="rev-text">— Екатерина В.</p>
+                <p class="rev-author">Сайт</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gallery = document.getElementById('revGallery');
+            let isDown = false; 
+            let startX;         
+            let scrollLeft;     
+
+            gallery.addEventListener('mousedown', (e) => {
+                isDown = true;
+                gallery.classList.add('active');
+                startX = e.pageX - gallery.offsetLeft;
+                scrollLeft = gallery.scrollLeft;
+            });
+
+            gallery.addEventListener('mouseleave', () => {
+                isDown = false;
+                gallery.classList.remove('active');
+            });
+
+            gallery.addEventListener('mouseup', () => {
+                isDown = false;
+                gallery.classList.remove('active');
+            });
+
+            gallery.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - gallery.offsetLeft;
+                const walk = x - startX;
+                gallery.scrollLeft = scrollLeft - walk;
+            });
+        });
+
+        // Прокрутка кнопками
+        function scrollReviews(direction) {
+            const gallery = document.getElementById('revGallery');
+            if (!gallery) return;
+            const step = parseInt(gallery.dataset.step);
+            const scrollAmount = direction === 'next' ? step : -step;
+            gallery.scrollBy({
+                left: scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>

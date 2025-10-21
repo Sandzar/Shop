@@ -1,0 +1,936 @@
+/* General styles */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            transition: overflow 0.5s ease;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            border-bottom: 1px solid rgb(231, 231, 231);
+            padding: 0 15px;
+            background: white;
+            transition: all 0.3s ease;
+            position: relative;
+            /* по умолчанию — обычная позиция */
+            z-index: 1000;
+        }
+
+        /* Когда прокрутил вниз — закрепляется */
+        .navbar.fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+
+
+        .navbar h1 {
+            background: linear-gradient(to right, #FFD300 50%, #000000 50%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0;
+            margin-left: 20px;
+        }
+
+        /* Hamburger button */
+        .menuu-btn {
+            cursor: pointer;
+            width: 30px;
+            height: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-right: 35px;
+        }
+
+        .menuu-btn span {
+            display: block;
+            height: 4px;
+            background: black;
+            border-radius: 2px;
+        }
+
+        /* Overlay & Side menu */
+        .overlayy {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .overlayy.active {
+            display: block;
+        }
+
+        .menuu {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #f0f0f0;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+            padding-top: 10px;
+            transition: left 0.3s ease;
+            z-index: 1001;
+        }
+
+        .menuu.active {
+            left: 0;
+        }
+
+        .link {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            background: #c2c2c2;
+            border-radius: 15px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        .link:hover {
+            background: #ddd;
+        }
+
+        .link1 {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            background: #c2c2c2;
+            margin-top: 10px;
+            border-radius: 15px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        .link1:hover {
+            background: #ddd;
+        }
+
+        .link2 {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            background: #c2c2c2;
+            margin-top: 10px;
+            border-radius: 15px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        .link2:hover {
+            background: #ddd;
+        }
+
+        .link3 {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            background: #c2c2c2;
+            margin-top: 10px;
+            border-radius: 15px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        .link3:hover {
+            background: #ddd;
+        }
+
+        .menuu h1 {
+            margin-left: 20px;
+        }
+
+        /* Shared heading styles */
+        .catolog h1,
+        .okno1 h1,
+        .okno5 h1,
+        .otziv h1,
+        .magaz h1 {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 8px 16px;
+            display: inline-block;
+            margin-left: 5%;
+        }
+
+        .magaz h1 {
+            margin-right: 70%;
+        }
+
+        /* Catalog buttons */
+        .catolog {
+            margin-top: 20px;
+        }
+
+        .tovar,
+        .tovar1 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tovar button,
+        .tovar1 button {
+            width: 180px;
+            height: 130px;
+            border-radius: 1.5rem;
+            border: 2px solid gray;
+            font-weight: bold;
+            font-size: 17px;
+            background-color: white;
+            transition: transform .1s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 10px;
+            text-align: center;
+        }
+
+        .tovar button.active,
+        .tovar1 button.active {
+            transform: scale(0.95);
+        }
+
+        /* Specific button backgrounds */
+        .btn5 {
+            background-image: url("Строительны материалы.jpeg");
+            background-size: 115%;
+            background-position: -13px 37px;
+            background-repeat: no-repeat;
+        }
+
+        .btn6 {
+            background-image: url("Сантехника.jpeg");
+            background-size: 90%;
+            background-position: 10px 25px;
+            background-repeat: no-repeat;
+        }
+
+        .btn7 {
+            background-image: url("Крепежные материалы.jpg");
+            background-size: 85%;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+
+        .btn8 {
+            background-image: url("Электроинструменты.jpeg");
+            background-size: 100%;
+            background-position: 0px 30px;
+            background-repeat: no-repeat;
+        }
+
+        .btn9 {
+            background-image: url("Электротовары.jpg");
+            background-size: 90%;
+            background-position: 10px 20px;
+            background-repeat: no-repeat;
+        }
+
+        .btn10 {
+            background-image: url("Плинтусы.jpg");
+            background-size: 85%;
+            background-position: 0px 35px;
+            background-repeat: no-repeat;
+        }
+
+        .btn11 {
+            background-image: url("Прокат.jpg");
+            background-size: 85%;
+            background-position: 15px 32px;
+            background-repeat: no-repeat;
+        }
+
+        .btn12 {
+            background-image: url("еврокубы.jpg");
+            background-size: 60%;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+        }
+
+        .btn13 {
+            background-image: url("три точки.jpg");
+            background-size: 85%;
+            background-position: 12px 5px;
+            background-repeat: no-repeat;
+        }
+
+        /* Slider */
+        .okno1 {
+            margin-top: 40px;
+        }
+
+        .slider {
+            position: relative;
+            max-width: 100%;
+            height: 450px;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slides img {
+            width: 100%;
+            flex-shrink: 0;
+            object-fit: cover;
+            height: 450px;
+        }
+
+        .btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 24px;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+
+        /* About Us Section */
+        .onas {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+            margin: 20px auto;
+            max-width: 900px;
+            padding: 20px;
+            background-color: white;
+        }
+
+        .text h2 {
+            font-size: 30px;
+        }
+
+        .text p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Reviews Section */
+        /* ======================================= */
+        /* СТИЛИ СЛАЙДЕРА ОТЗЫВОВ */
+        /* ======================================= */
+        
+        .rev-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+            background-color: #f7f7f7;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Контейнер для прокрутки */
+        .rev-scroll {
+            overflow-x: scroll;
+            overflow-y: hidden;
+            display: flex;
+            flex-wrap: nowrap;
+            scroll-behavior: smooth;
+            width: 90vw;
+            max-width: 1000px;
+            cursor: grab;
+            margin-top: 1rem;
+        }
+
+        .rev-scroll.active {
+            cursor: grabbing;
+        }
+
+        /* Элементы слайдера (отзывы) */
+        .rev-card {
+            flex: 0 0 20rem;
+            width: 20rem;
+            margin-right: 1.5rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Скрытие полосы прокрутки */
+        .rev-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .rev-scroll {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        /* Тексты */
+        .rev-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .rev-stars {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .rev-text {
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+        .rev-author {
+            font-size: 0.8rem;
+            color: #999;
+            font-style: italic;
+            text-align: right;
+        }
+        .navigacia{
+            display: flex;
+        }
+        .btnprev{
+            background-color: #FAD201;
+            height: 40px;
+            width: 130px;
+            border-radius: 15px;
+            border: 2px solid #dfba00;
+            margin-right: 10px;
+        }
+        .btnprev:hover{
+            background-color: #dfba00;
+            border: 2px solid #FAD201;
+        }
+        .btnnext{
+            background-color: #FAD201;
+            height: 40px;
+            width: 130px;
+            border-radius: 15px;
+            border: 2px solid #dfba00;
+            margin-left: 10px;
+        }
+        .btnnext:hover{
+            background-color: #dfba00;
+            border: 2px solid #FAD201;
+        }
+
+        /* Contact & Info */
+        .magaz {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .rabota,
+        .nomer,
+        .adress {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 40px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            background-color: white;
+        }
+
+        .rabota.is-visible,
+        .nomer.is-visible,
+        .adress.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .ssilka {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .gis,
+        .googlemap,
+        .yandex,
+        .WhatsApp,
+        .instagram {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            margin: 0 5px;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .gis {
+            background-image: url("2 гис.jpg");
+        }
+
+        .googlemap {
+            background-image: url("гугл карта.png");
+            background-size: 170%;
+        }
+
+        .yandex {
+            background-image: url("Яндекс карта.png");
+        }
+
+        .WhatsApp {
+            background-image: url("Ватсап.jpg");
+            background-size: 170%;
+        }
+
+        .instagram {
+            background-image: url("инстаграм.jpeg");
+            background-size: 130%;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: black;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 18px;
+            line-height: 1.6;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        /* Media Queries for different devices */
+        /* For screens smaller than 768px (tablets and phones) */
+        @media (max-width: 768px) {
+            .navbar h1 {
+                font-size: 26px;
+                margin-left: 10px;
+            }
+
+            .tovar,
+            .tovar1 {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .tovar button,
+            .tovar1 button {
+                width: 80%;
+                /* Make buttons wider on mobile */
+            }
+
+            .slider {
+                height: 300px;
+                /* Smaller slider height on mobile */
+            }
+
+            .slides img {
+                height: 300px;
+            }
+
+            .btn {
+                padding: 5px;
+                font-size: 18px;
+            }
+
+            .onas {
+                margin: 20px;
+            }
+
+            .text h2 {
+                font-size: 24px;
+            }
+
+            .text p {
+                font-size: 14px;
+            }
+
+            .more {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .otziv1,
+            .otziv2,
+            .otziv3 {
+                max-width: 90%;
+            }
+
+            .magaz {
+                padding: 0 10px;
+            }
+
+            .rabota,
+            .nomer,
+            .adress {
+                margin: 15px auto;
+                max-width: 90%;
+            }
+
+            .carousel-container {
+                margin-right: 370px;
+            }
+
+            .tag-item {
+                font-size: 14px;
+                padding: 8px 14px;
+                border-radius: 6px;
+                min-width: 80px;
+            }
+
+            .carousel-track {
+                animation: scroll-carousel 20s linear infinite;
+                gap: 8px;
+            }
+
+            .tag-item:hover {
+                transform: none;
+            }
+        }
+
+        /* For screens smaller than 480px (small phones) */
+        @media (max-width: 480px) {
+            .navbar {
+                height: 60px;
+            }
+
+            .carousel-container {
+                margin-right: -670px;
+            }
+
+            .navbar h2 {
+                font-size: 17px;
+            }
+
+            .navbar h1 {
+                font-size: 22px;
+            }
+
+            .menu-btn {
+                width: 25px;
+                height: 18px;
+                margin-right: 15px;
+            }
+
+            .menu-btn span {
+                height: 3px;
+            }
+
+            .footer {
+                font-size: 14px;
+            }
+
+        }
+
+        .tag-item {
+            /* Уменьшаем размер текста и отступы */
+            font-size: 13px;
+            padding: 7px 12px;
+            border-radius: 5px;
+            min-width: 70px;
+        }
+
+        .carousel-track {
+            /* Увеличиваем скорость анимации, чтобы движение было заметно */
+            animation: scroll-carousel 18s linear infinite;
+            gap: 6px;
+            /* Уменьшаем расстояние между тегами */
+        }
+
+        .tag-item:hover {
+            /* Отключаем hover-эффект для сенсорных экранов */
+            transform: none;
+        }
+
+        .shopphoto {
+            width: 80%;
+            max-width: 500px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+
+        .carousel-container {
+            width: 90%;
+            /* Или фиксированная ширина, например, 800px */
+            max-width: 1200px;
+            overflow: hidden;
+            /* Скрываем все, что выходит за границы контейнера */
+            position: relative;
+            /* Добавляем градиентные маски по краям, чтобы создать эффект "ухода" */
+            mask-image: linear-gradient(to right,
+                    transparent 0%,
+                    /* Полностью прозрачно слева */
+                    black 10%,
+                    /* Постепенно проявляется */
+                    black 90%,
+                    /* Полностью видно в центре */
+                    transparent 100%
+                    /* Полностью прозрачно справа */
+                );
+            padding: 20px 0;
+            /* Для отступа от маски */
+            margin-left: 65px;
+            margin-top: 60px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 15px;
+            /* Расстояние между тегами */
+            animation: scroll-carousel 30s linear infinite;
+            /* Анимация прокрутки */
+            width: max-content;
+            /* Ширина будет зависеть от содержимого */
+        }
+
+        .tag-item {
+            display: flex;
+            /* Используем flex для центрирования текста */
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            /* Запрещаем сжиматься */
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: black;
+            /* Светлый текст */
+            background-color: white;
+            /* Темный фон */
+            border: 1px solid #52525b;
+            /* Граница */
+            white-space: nowrap;
+            /* Запрещаем перенос текста */
+            min-width: 100px;
+            /* Минимальная ширина тега */
+            font-weight: bold;
+
+            transition: background-color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .tag-item:hover {
+            background-color: #d6d6d6;
+            transform: translateY(-3px);
+            /* Немного приподнимается */
+            border-color: #71717a;
+            /* Изменяем цвет границы при наведении */
+        }
+
+        /* Анимация прокрутки */
+        @keyframes scroll-carousel {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+                /* Перемещаем на половину ширины (т.к. мы дублировали контент) */
+            }
+        }
+
+        /* --- Приветствие --- */
+        .welcome {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url("Добро\ пожаловать.jpg") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            z-index: 1000;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .welcome.show {
+            opacity: 1;
+        }
+
+        .welcome.hide {
+            opacity: 0;
+        }
+
+        /* --- Основное содержимое --- */
+        .content {
+            display: none;
+            padding: 60px 30px;
+            text-align: center;
+            animation: fadeIn 1.5s ease forwards;
+            min-height: 200vh;
+            /* добавил высоту, чтобы можно было прокручивать */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Маленький логотип внизу --- */
+        .logo {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 1em;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Основной контейнер слайдера */
+        .carousel-containerr {
+            max-width: 800px;
+            position: relative;
+            margin: auto;
+            overflow: hidden;
+            /* Скрывает изображения, выходящие за границы */
+        }
+
+        /* Обертка для всех слайдов */
+        .slides-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            /* Плавный переход */
+        }
+
+        /* Слайд по умолчанию скрыт */
+        .mySlides {
+            min-width: 100%;
+            /* Каждый слайд занимает 100% ширины контейнера */
+            display: none;
+        }
+
+        /* Изображение внутри слайда */
+        .mySlides img {
+            vertical-align: middle;
+            width: 100%;
+            height: auto;
+            border-radius: 25px;
+        }
+
+        /* Анимация перехода (по желанию) */
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: .4
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* Кнопки Вперед/Назад */
+        .prev-btn,
+        .next-btn {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: none;
+        }
+
+        .prev-btn {
+            margin-left: -285px;
+        }
+
+        /* Расположение кнопки "Вперед" справа */
+        .next-btn {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        /* Эффект при наведении на кнопки */
+        .prev-btn:hover,
+        .next-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Индикаторы (точки) */
+        .dot {
+            cursor: pointer;
+            height: 15px;
+            width: 15px;
+            margin: 0 2px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active1 {
+            background-color: #717171;
+        }
